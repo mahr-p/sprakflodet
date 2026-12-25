@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin – Språkflödet</title>
+  <style>
+    :root {
+      --bg: #f4f1ea;
+      --surface: #ffffff;
+      --surface-soft: #faf8f3;
+      --text: #1f2421;
+      --muted: #626965;
+      --border: #d8d3c8;
+      --accent: #526b50;
+      --accent-dark: #3f543e;
+      --danger: #a8322d;
+      --warn-bg: #fdf6e7;
+      --warn-border: #e2c07d;
+
+      --tag-masc: #3b82f6;
+      --tag-fem: #c2594a;
+      --tag-neut: #596f54;
+      --tag-verb: #d4942a;
+      --tag-adj: #8b5cf6;
+      --tag-adv: #0d9488;
+      --tag-phrase: #78716c;
+      --tag-other: #9ca3af;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 1.25rem 1rem 3.5rem;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .wrap { max-width: 960px; margin: 0 auto; }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.1rem;
+    }
+
+    h1 { font-size: 1.45rem; margin: 0; }
+    h2 { font-size: 1.1rem; margin: 0 0 0.75rem; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.2rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .hidden { display: none !important; }
+    .hint { font-size: 0.8rem; color: var(--muted); margin-top: 0.25rem; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+    .grid-4 { display: grid; grid-template-columns: 1.2fr 1.2fr 0.7fr 1.4fr; gap: 0.75rem; }
+    @media (max-width: 720px) {
+      .grid-2, .grid-4 { grid-template-columns: 1fr; }
+    }
+
+    label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-top: 0.7rem;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 0.55rem 0.65rem;
+      margin-top: 0.25rem;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      font: inherit;
+      font-size: 0.93rem;
+      background: #fff;
+      color: var(--text);
+    }
+
+    textarea { min-height: 95px; resize: vertical; }
+
+    hr.sep {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 1.15rem 0 0.65rem;
+    }
+
+    .langs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 0.35rem;
+    }
+
+    .langs label, .check-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-weight: 500;
+      margin: 0;
+      cursor: pointer;
+    }
+
+    .langs input, .check-inline input { width: auto; margin: 0; }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+      margin-top: 1rem;
+    }
+
+    button, .btn-link {
+      display: inline-block;
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border-radius: 8px;
+      padding: 0.6rem 1.05rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      text-decoration: none;
+    }
+
+    button:disabled { opacity: 0.55; cursor: wait; }
+
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--accent-dark); }
+
+    .btn-secondary {
+      background: var(--surface-soft);
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn-secondary:hover:not(:disabled) { background: #ece8de; }
+
+    .btn-danger {
+      background: #fbeeed;
+      color: var(--danger);
+      border-color: #e4b5b2;
+    }
+    .btn-danger:hover:not(:disabled) { background: #f6dcd9; }
+
+    .btn-small {
+      padding: 0.35rem 0.7rem;
+      font-size: 0.8rem;
+      border-radius: 6px;
+    }
+
+    .edit-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-radius: 8px;
+      padding: 0.7rem 0.95rem;
+      margin-bottom: 0.9rem;
+      font-size: 0.9rem;
+    }
+
+    .img-preview-box {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      margin-top: 0.65rem;
+      padding: 0.65rem;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    .img-preview-box img {
+      width: 76px;
+      height: 76px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #e9e4d9;
+    }
+
+    .textcard-preview {
+      position: relative;
+      margin-top: 0.85rem;
+      padding: 1.4rem 1.25rem;
+      border-radius: 12px;
+      color: #f9f7f2;
+      overflow: hidden;
+      background: linear-gradient(135deg, #4b6149, #2f402e);
+    }
+    .textcard-preview.theme-nordic-winter { background: linear-gradient(140deg, #2c4251, #1b2832); }
+    .textcard-preview.theme-ru { background: linear-gradient(140deg, #7f3b31, #4a201b); }
+    .textcard-preview.theme-is { background: linear-gradient(140deg, #355269, #1f3344); }
+    .textcard-preview.theme-de { background: linear-gradient(140deg, #526b50, #314230); }
+    .textcard-preview.theme-es { background: linear-gradient(140deg, #9b5a34, #63341b); }
+    .textcard-preview.theme-pie { background: linear-gradient(140deg, #6b5b45, #3f3426); }
+
+    .textcard-preview-deco {
+      position: absolute;
+      right: 0.1rem;
+      bottom: -0.9rem;
+      font-family: Georgia, serif;
+      font-size: 6.5rem;
+      line-height: 1;
+      opacity: 0.14;
+      pointer-events: none;
+    }
+
+    .vocab-item-row {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--tag-other);
+      border-radius: 9px;
+      padding: 0.85rem;
+      margin-top: 0.7rem;
+    }
+    .vocab-item-row[data-tag="masc"]   { border-left-color: var(--tag-masc); }
+    .vocab-item-row[data-tag="fem"]    { border-left-color: var(--tag-fem); }
+    .vocab-item-row[data-tag="neut"]   { border-left-color: var(--tag-neut); }
+    .vocab-item-row[data-tag="verb"]   { border-left-color: var(--tag-verb); }
+    .vocab-item-row[data-tag="adj"]    { border-left-color: var(--tag-adj); }
+    .vocab-item-row[data-tag="adv"]    { border-left-color: var(--tag-adv); }
+    .vocab-item-row[data-tag="phrase"] { border-left-color: var(--tag-phrase); }
+
+    .vocab-item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.35rem;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    #status {
+      margin-top: 0.85rem;
+      font-size: 0.9rem;
+      white-space: pre-wrap;
+    }
+    .ok { color: #265c2e; font-weight: 600; }
+    .err { color: var(--danger); font-weight: 600; }
+
+    .list-toolbar {
+      display: grid;
+      grid-template-columns: 1.6fr 0.9fr 0.9fr auto;
+      gap: 0.6rem;
+      align-items: end;
+      margin-bottom: 0.9rem;
+    }
+    @media (max-width: 720px) {
+      .list-toolbar { grid-template-columns: 1fr; }
+    }
+
+    .post-list { display: flex; flex-direction: column; gap: 0.55rem; }
+
+    .post-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.85rem;
+      padding: 0.75rem 0.9rem;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+    }
+
+    .post-row-main { min-width: 0; flex: 1; }
+
+    .post-row-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 0.2rem;
+      word-break: break-word;
+    }
+
+    .post-row-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      font-size: 0.77rem;
+      color: var(--muted);
+    }
+
+    .pill {
+      display: inline-block;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.08rem 0.5rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .pill-sched {
+      background: #eef4ed;
+      border-color: #c7d9c5;
+      color: var(--accent-dark);
+    }
+
+    .post-row-actions { display: flex; gap: 0.4rem; flex-shrink: 0; }
+
+    .empty-list {
+      text-align: center;
+      padding: 1.5rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Admin – Språkflödet</h1>
+      <a href="index.html" class="btn-link btn-secondary btn-small">← Öppna appen</a>
+    </header>
+
+    <!-- 1. GitHub-koppling -->
+    <section class="card">
+      <h2>GitHub-koppling</h2>
+      <div class="grid-4">
+        <div>
+          <label for="ghOwner">Ägare / användarnamn</label>
+          <input id="ghOwner" placeholder="t.ex. dittnamn" />
+        </div>
+        <div>
+          <label for="ghRepo">Repository</label>
+          <input id="ghRepo" placeholder="t.ex. sprakflodet" />
+        </div>
+        <div>
+          <label for="ghBranch">Branch</label>
+          <input id="ghBranch" value="main" />
+        </div>
+        <div>
+          <label for="ghToken">Fine-grained PAT</label>
+          <input id="ghToken" type="password" placeholder="github_pat_..." />
+        </div>
+      </div>
+      <div class="btn-row" style="margin-top:0.7rem;">
+        <button id="loadPostsBtn" class="btn-secondary btn-small" type="button">↻ Hämta inlägg från GitHub</button>
+        <span id="connInfo" class="hint" style="margin:0;">Sparas endast lokalt i din webbläsare (localStorage).</span>
+      </div>
+    </section>
+
+    <!-- 2. Formulär för nytt / redigerat inlägg -->
+    <section class="card" id="editorCard">
+      <div id="editBanner" class="edit-banner hidden">
+        <span>✏️ Redigerar inlägg <strong id="editIdLabel"></strong></span>
+        <button id="cancelEditBtn" class="btn-secondary btn-small" type="button">Avbryt redigering</button>
+      </div>
+
+      <h2 id="formHeading">Nytt inlägg</h2>
+
+      <form id="postForm">
+        <div class="grid-2">
+          <div>
+            <label for="type">Inläggstyp</label>
+            <select id="type">
+              <option value="post">Vanligt inlägg (bild + text)</option>
+              <option value="textcard">Grafiskt textkort (utan bild)</option>
+              <option value="vocab">Glosövning (1–5 ord)</option>
+              <option value="quiz">Snabbquiz (flerval)</option>
+            </select>
+          </div>
+          <div>
+            <label for="category">Kategori</label>
+            <input id="category" placeholder="t.ex. etymologi, språkhistoria, basord, jul" />
+          </div>
+        </div>
+
+        <div id="langCheckboxesWrap">
+          <label>Språktaggar (minst ett av ryska, isländska, tyska eller spanska)</label>
+          <div class="langs" id="langCheckboxes">
+            <label><input type="checkbox" value="ru" /> 🇷🇺 Ryska</label>
+            <label><input type="checkbox" value="is" /> 🇮🇸 Isländska</label>
+            <label><input type="checkbox" value="de" /> 🇩🇪 Tyska</label>
+            <label><input type="checkbox" value="es" /> 🇪🇸 Spanska</label>
+            <label><input type="checkbox" value="sv" /> 🇸🇪 Svenska</label>
+            <label><input type="checkbox" value="en" /> 🇬🇧 Engelska</label>
+          </div>
+        </div>
+
+        <hr class="sep" />
+        <strong style="font-size:0.9rem;">Schemaläggning (valfritt)</strong>
+        <div class="grid-2">
+          <div>
+            <label for="startDate">Startdatum</label>
+            <input id="startDate" type="date" />
+            <div class="hint">Tomt = visas direkt.</div>
+          </div>
+          <div>
+            <label for="endDate">Slutdatum</label>
+            <input id="endDate" type="date" />
+            <div class="hint">Tomt = upprepas tills vidare.</div>
+          </div>
+        </div>
+        <div style="margin-top:0.55rem;">
+          <label class="check-inline">
+            <input id="yearly" type="checkbox" /> Upprepa varje år (t.ex. jul- och säsongsinlägg)
+          </label>
+        </div>
+
+        <hr class="sep" />
+
+        <!-- Vanligt inlägg (post) -->
+        <div id="fieldsPost">
+          <label for="postTitle">Rubrik</label>
+          <input id="postTitle" placeholder="t.ex. Fönstret som ett öga i väggen" />
+
+          <label for="postBody">Brödtext</label>
+          <textarea id="postBody" placeholder="Skriv texten till inlägget…"></textarea>
+
+          <div class="grid-2">
+            <div>
+              <label for="imageFile">Ladda upp bild (komprimeras automatiskt till max 1080 px)</label>
+              <input id="imageFile" type="file" accept="image/*" />
+            </div>
+            <div>
+              <label for="imagePath">…eller sökväg till befintlig bild i repot</label>
+              <input id="imagePath" placeholder="images/ryska-fonster.webp" />
+            </div>
+          </div>
+
+          <div id="imgPreviewBox" class="img-preview-box hidden">
+            <img id="imgPreview" alt="Förhandsgranskning" />
+            <div id="imgInfo" class="hint" style="margin:0;"></div>
+          </div>
+
+          <label for="imageAlt">Alt-text (bildbeskrivning)</label>
+          <input id="imageAlt" placeholder="Kort beskrivning av vad bilden föreställer" />
+        </div>
+
+        <!-- Grafiskt textkort (textcard) -->
+        <div id="fieldsTextcard" class="hidden">
+          <div class="grid-2">
+            <div>
+              <label for="tcTheme">Färgtema</label>
+              <select id="tcTheme">
+                <option value="default">Salviagrön (standard)</option>
+                <option value="nordic-winter">Nordisk vinter (mörkblå)</option>
+                <option value="ru">Ryska (djupröd / terrakotta)</option>
+                <option value="is">Isländska (stormblå)</option>
+                <option value="de">Tyska (skogsgrön)</option>
+                <option value="es">Spanska (varm ockra / bränd orange)</option>
+                <option value="pie">Urindoeuropeiska (varm jordton)</option>
+              </select>
+            </div>
+            <div>
+              <label for="tcDeco">Dekorativt tecken i hörnet (1–2 tecken)</label>
+              <input id="tcDeco" maxlength="3" placeholder="t.ex. Þ, Ж, ß, Ñ" />
+            </div>
+          </div>
+
+          <label for="tcHighlight">Blickfång / stor korttext</label>
+          <input id="tcHighlight" placeholder="t.ex. Jól · Jul · Yule" />
+
+          <label for="tcTitle">Underrubrik i bildrutan</label>
+          <input id="tcTitle" placeholder="t.ex. Varför heter det jul i norr men Weihnachten i Tyskland?" />
+
+          <label for="tcBody">Förklarande brödtext under rutan</label>
+          <textarea id="tcBody" placeholder="Skriv den fördjupande texten här…"></textarea>
+
+          <div id="tcPreview" class="textcard-preview theme-default">
+            <span id="tcPrevDeco" class="textcard-preview-deco">Þ</span>
+            <div id="tcPrevHighlight" style="font-family:Georgia,serif;font-size:1.35rem;font-weight:700;position:relative;z-index:1;">Förhandsgranskning</div>
+            <div id="tcPrevTitle" style="font-size:0.9rem;opacity:0.9;margin-top:0.25rem;position:relative;z-index:1;">Underrubrik visas här</div>
+          </div>
+        </div>
+
+        <!-- Glosövning (vocab, 1–5 ord) -->
+        <div id="fieldsVocab" class="hidden">
+          <div class="grid-2">
+            <div>
+              <label for="vocabPrimaryLang">Språk (styr flagga, språkmix &amp; uppläsning)</label>
+              <select id="vocabPrimaryLang">
+                <option value="ru">🇷🇺 Ryska</option>
+                <option value="is">🇮🇸 Isländska</option>
+                <option value="de">🇩🇪 Tyska</option>
+                <option value="es">🇪🇸 Spanska</option>
+              </select>
+            </div>
+            <div>
+              <label for="vocabTitle">Titel på övningen</label>
+              <input id="vocabTitle" placeholder="t.ex. 5 ryska vardagsord" />
+            </div>
+          </div>
+
+          <label for="vocabTeaser">Teaser-ord på yttre inlägget (kommaseparerade, valfritt)</label>
+          <input id="vocabTeaser" placeholder="Lämna tomt så används automatiskt de 3 första orden" />
+
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:0.9rem;">
+            <strong style="font-size:0.9rem;">Glosor (1–5 ord)</strong>
+            <button id="addVocabRowBtn" class="btn-secondary btn-small" type="button">+ Lägg till ord</button>
+          </div>
+
+          <div id="vocabItemsContainer"></div>
+        </div>
+
+        <!-- Snabbquiz (quiz) -->
+        <div id="fieldsQuiz" class="hidden">
+          <label for="quizQuestion">Fråga</label>
+          <input id="quizQuestion" placeholder="t.ex. Vilket av dessa ord är en falsk vän med latinskt ursprung?" />
+
+          <label for="quizOptions">Svarsalternativ (ett per rad)</label>
+          <textarea id="quizOptions" placeholder="almohada (kudde)&#10;azúcar (socker)&#10;alcalde (borgmästare)&#10;almuerzo (lunch)"></textarea>
+
+          <div class="grid-2">
+            <div>
+              <label for="quizCorrect">Rätt svarsindex (0 = rad 1, 1 = rad 2…)</label>
+              <input id="quizCorrect" type="number" min="0" value="0" />
+              <div id="quizCorrectPreview" class="hint"></div>
+            </div>
+            <div>
+              <label for="quizExplanation">Kort förklaring efter svar</label>
+              <input id="quizExplanation" placeholder="Almuerzo kommer från latinets admordium…" />
+            </div>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="submit" id="submitBtn" class="btn-primary">Publicera till GitHub</button>
+          <button type="button" id="resetFormBtn" class="btn-secondary">Rensa formulär</button>
+        </div>
+        <div id="status"></div>
+      </form>
+    </section>
+
+    <!-- 3. Komplett inläggslista -->
+    <section class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.75rem;">
+        <h2 style="margin:0;">Alla inlägg i posts.json <span id="listCount" class="hint" style="font-weight:600;"></span></h2>
+      </div>
+
+      <div class="list-toolbar">
+        <div>
+          <label for="searchInput" style="margin-top:0;">Sök (rubrik, ord, text, kategori, ID)</label>
+          <input id="searchInput" type="search" placeholder="Sök i alla inlägg…" />
+        </div>
+        <div>
+          <label for="filterType" style="margin-top:0;">Typ</label>
+          <select id="filterType">
+            <option value="all">Alla typer</option>
+            <option value="post">Vanligt inlägg</option>
+            <option value="textcard">Grafiskt textkort</option>
+            <option value="vocab">Glosövning</option>
+            <option value="quiz">Snabbquiz</option>
+          </select>
+        </div>
+        <div>
+          <label for="filterLang" style="margin-top:0;">Språk</label>
+          <select id="filterLang">
+            <option value="all">Alla språk</option>
+            <option value="ru">🇷🇺 Ryska</option>
+            <option value="is">🇮🇸 Isländska</option>
+            <option value="de">🇩🇪 Tyska</option>
+            <option value="es">🇪🇸 Spanska</option>
+            <option value="sv">🇸🇪 Svenska</option>
+            <option value="en">🇬🇧 Engelska</option>
+          </select>
+        </div>
+        <button id="refreshListBtn" class="btn-secondary" type="button">↻ Uppdatera</button>
+      </div>
+
+      <div id="postList" class="post-list">
+        <div class="empty-list">Fyll i GitHub-kopplingen ovan och klicka på <em>Hämta inlägg från GitHub</em>.</div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const CORE_LANGS = ["ru", "is", "de", "es"];
+      const MAX_IMG_DIM = 1080;
+      const IMG_QUALITY = 0.82;
+      const MAX_VOCAB_ITEMS = 5;
+
+      const TYPE_LABELS = {
+        post: "Bildinlägg",
+        textcard: "Textkort",
+        vocab: "Glosövning",
+        quiz: "Snabbquiz"
+      };
+
+      const LANG_FLAGS = {
+        ru: "🇷🇺", is: "🇮🇸", de: "🇩🇪", es: "🇪🇸", sv: "🇸🇪", en: "🇬🇧"
+      };
+
+      const $ = (id) => document.getElementById(id);
+
+      let cachedPosts = [];
+      let editingPostId = null;
+      let preparedImage = null;
+      let isCompressing = false;
+
+      function escapeHtml(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function getLocalISODate(date = new Date()) {
+        const y = date.getFullYear();
+        const m = String(date.getMonth() + 1).padStart(2, "0");
+        const d = String(date.getDate()).padStart(2, "0");
+        return `${y}-${m}-${d}`;
+      }
+
+      function formatKB(bytes) {
+        return `${Math.round(bytes / 1024)} KB`;
+      }
+
+      function utf8ToBase64(str) {
+        const bytes = new TextEncoder().encode(str);
+        let bin = "";
+        for (let i = 0; i < bytes.length; i++) {
+          bin += String.fromCharCode(bytes[i]);
+        }
+        return btoa(bin);
+      }
+
+      function base64ToUtf8(b64) {
+        const bin = atob(b64.replace(/\s/g, ""));
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) {
+          bytes[i] = bin.charCodeAt(i);
+        }
+        return new TextDecoder().decode(bytes);
+      }
+
+      function setStatus(msg, kind = "") {
+        const el = $("status");
+        el.className = kind;
+        el.textContent = msg;
+      }
+
+      /* ==========================================
+         GitHub-uppgifter & API
+         ========================================== */
+      ["ghOwner", "ghRepo", "ghBranch", "ghToken"].forEach((id) => {
+        const saved = localStorage.getItem("sprakadmin_" + id);
+        if (saved) $(id).value = saved;
+        $(id).addEventListener("input", () => {
+          localStorage.setItem("sprakadmin_" + id, $(id).value.trim());
+        });
+      });
+
+      function getGhConfig() {
+        const owner = $("ghOwner").value.trim();
+        const repo = $("ghRepo").value.trim();
+        const branch = $("ghBranch").value.trim() || "main";
+        const token = $("ghToken").value.trim();
+        if (!owner || !repo || !token) {
+          throw new Error("Fyll i ägare, repository och Personal Access Token i GitHub-kopplingen.");
+        }
+        return { owner, repo, branch, token };
+      }
+
+      async function ghFetch(path, options = {}) {
+        const { owner, repo, token } = getGhConfig();
+        const url = `https://api.github.com/repos/${owner}/${repo}/contents/${path}`;
+        const res = await fetch(url, {
+          cache: "no-store",
+          ...options,
+          headers: {
+            Authorization: `Bearer ${token}`,
+            Accept: "application/vnd.github+json",
+            "Content-Type": "application/json",
+            ...(options.headers || {})
+          }
+        });
+        if (!res.ok && res.status !== 404) {
+          const err = await res.json().catch(() => ({}));
+          throw new Error(err.message || `GitHub API-fel (${res.status})`);
+        }
+        return res;
+      }
+
+      async function fetchPostsFile() {
+        const { branch } = getGhConfig();
+        const res = await ghFetch(`posts.json?ref=${encodeURIComponent(branch)}`);
+        if (res.status === 404) {
+          return { posts: [], sha: undefined };
+        }
+        const data = await res.json();
+        const parsed = JSON.parse(base64ToUtf8(data.content));
+        return {
+          posts: Array.isArray(parsed) ? parsed : [],
+          sha: data.sha
+        };
+      }
+
+      async function savePostsFile(posts, sha, commitMsg) {
+        const { branch } = getGhConfig();
+        await ghFetch("posts.json", {
+          method: "PUT",
+          body: JSON.stringify({
+            message: commitMsg,
+            content: utf8ToBase64(JSON.stringify(posts, null, 2)),
+            branch,
+            ...(sha ? { sha } : {})
+          })
+        });
+      }
+
+      /* ==========================================
+         HTML Canvas bildkomprimering
+         ========================================== */
+      function compressImageFile(file) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onerror = () => reject(new Error("Kunde inte läsa bildfilen."));
+          reader.onload = () => {
+            const img = new Image();
+            img.onerror = () => reject(new Error("Ogiltigt bildformat."));
+            img.onload = () => {
+              let { width, height } = img;
+              if (width > MAX_IMG_DIM || height > MAX_IMG_DIM) {
+                const scale = Math.min(MAX_IMG_DIM / width, MAX_IMG_DIM / height);
+                width = Math.round(width * scale);
+                height = Math.round(height * scale);
+              }
+
+              const canvas = document.createElement("canvas");
+              canvas.width = width;
+              canvas.height = height;
+              const ctx = canvas.getContext("2d");
+              ctx.drawImage(img, 0, 0, width, height);
+
+              let mime = "image/webp";
+              let ext = "webp";
+              let dataUrl = canvas.toDataURL(mime, IMG_QUALITY);
+              if (!dataUrl.startsWith("data:image/webp")) {
+                mime = "image/jpeg";
+                ext = "jpg";
+                dataUrl = canvas.toDataURL(mime, IMG_QUALITY);
+              }
+
+              const base64 = dataUrl.split(",")[1];
+              const compressedSize = Math.round((base64.length * 3) / 4);
+              const baseName = file.name
+                .replace(/\.[^.]+$/, "")
+                .toLowerCase()
+                .replace(/[^a-z0-9_-]+/g, "-")
+                .replace(/^-+|-+$/g, "") || "bild";
+
+              resolve({
+                base64,
+                ext,
+                filename: `${Date.now()}-${baseName}.${ext}`,
+                width,
+                height,
+                originalSize: file.size,
+                compressedSize,
+                dataUrl
+              });
+            };
+            img.src = reader.result;
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      $("imageFile").addEventListener("change", async (e) => {
+        const file = e.target.files[0];
+        if (!file) {
+          preparedImage = null;
+          $("imgPreviewBox").classList.add("hidden");
+          return;
+        }
+        isCompressing = true;
+        $("submitBtn").disabled = true;
+        try {
+          $("imgInfo").textContent = "Komprimerar bild…";
+          $("imgPreviewBox").classList.remove("hidden");
+          preparedImage = await compressImageFile(file);
+          $("imgPreview").src = preparedImage.dataUrl;
+          $("imgInfo").textContent =
+            `Klar för uppladdning (${preparedImage.ext.toUpperCase()}, ${preparedImage.width}×${preparedImage.height} px): ` +
+            `${formatKB(preparedImage.originalSize)} → ${formatKB(preparedImage.compressedSize)}`;
+        } catch (err) {
+          preparedImage = null;
+          $("imgPreviewBox").classList.add("hidden");
+          setStatus(`Bildfel: ${err.message}`, "err");
+        } finally {
+          isCompressing = false;
+          $("submitBtn").disabled = false;
+        }
+      });
+
+      /* ==========================================
+         Dynamiskt formulär
+         ========================================== */
+      function syncTypeUI() {
+        const t = $("type").value;
+        $("langCheckboxesWrap").classList.toggle("hidden", t === "vocab");
+        $("fieldsPost").classList.toggle("hidden", t !== "post");
+        $("fieldsTextcard").classList.toggle("hidden", t !== "textcard");
+        $("fieldsVocab").classList.toggle("hidden", t !== "vocab");
+        $("fieldsQuiz").classList.toggle("hidden", t !== "quiz");
+      }
+      $("type").addEventListener("change", syncTypeUI);
+
+      function updateTextcardPreview() {
+        const theme = $("tcTheme").value || "default";
+        const box = $("tcPreview");
+        box.className = `textcard-preview theme-${theme}`;
+        $("tcPrevDeco").textContent = $("tcDeco").value.trim() || "";
+        $("tcPrevHighlight").textContent = $("tcHighlight").value.trim() || "Förhandsgranskning";
+        $("tcPrevTitle").textContent = $("tcTitle").value.trim() || "Underrubrik visas här";
+      }
+      ["tcTheme", "tcDeco", "tcHighlight", "tcTitle"].forEach((id) => {
+        $(id).addEventListener("input", updateTextcardPreview);
+        $(id).addEventListener("change", updateTextcardPreview);
+      });
+
+      function updateQuizCorrectPreview() {
+        const opts = $("quizOptions").value.split("\n").map((s) => s.trim()).filter(Boolean);
+        const idx = Number($("quizCorrect").value);
+        const out = $("quizCorrectPreview");
+        if (opts.length === 0) {
+          out.textContent = "";
+        } else if (Number.isInteger(idx) && idx >= 0 && idx < opts.length) {
+          out.textContent = `Markerat som rätt svar: "${opts[idx]}"`;
+          out.style.color = "";
+        } else {
+          out.textContent = `Ogiltigt index – ange 0 till ${opts.length - 1}.`;
+          out.style.color = "var(--danger)";
+        }
+      }
+      $("quizOptions").addEventListener("input", updateQuizCorrectPreview);
+      $("quizCorrect").addEventListener("input", updateQuizCorrectPreview);
+
+      function createVocabRow(data = {}) {
+        const container = $("vocabItemsContainer");
+        if (container.children.length >= MAX_VOCAB_ITEMS) return;
+
+        const row = document.createElement("div");
+        row.className = "vocab-item-row";
+        row.dataset.itemId = data.itemId || `v_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+        row.dataset.tag = data.wordTag || "masc";
+
+        row.innerHTML = `
+          <div class="vocab-item-head">
+            <span class="vocab-row-num">Ord</span>
+            <button type="button" class="btn-danger btn-small remove-row-btn">Ta bort</button>
+          </div>
+          <div class="grid-2">
+            <div>
+              <label style="margin-top:0.2rem;">Ord / fras</label>
+              <input class="v-word" placeholder="t.ex. окно́" value="${escapeHtml(data.word || "")}" />
+            </div>
+            <div>
+              <label style="margin-top:0.2rem;">Översättning</label>
+              <input class="v-trans" placeholder="t.ex. fönster" value="${escapeHtml(data.translation || "")}" />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div>
+              <label>Ordform / genus (kantfärg)</label>
+              <select class="v-tag">
+                <option value="masc">Maskulinum (blå)</option>
+                <option value="fem">Femininum (terrakotta)</option>
+                <option value="neut">Neutrum (salviagrön)</option>
+                <option value="verb">Verb (ockra)</option>
+                <option value="adj">Adjektiv (lila)</option>
+                <option value="adv">Adverb (teal)</option>
+                <option value="phrase">Uttryck / fras (gråbrun)</option>
+                <option value="other">Annat (neutral)</option>
+              </select>
+            </div>
+            <div>
+              <label>Kommentar / exempel (valfritt)</label>
+              <input class="v-note" placeholder="t.ex. Plural: кни́ги" value="${escapeHtml(data.note || "")}" />
+            </div>
+          </div>
+        `;
+
+        const tagSel = row.querySelector(".v-tag");
+        tagSel.value = data.wordTag || "masc";
+        tagSel.addEventListener("change", () => {
+          row.dataset.tag = tagSel.value;
+        });
+
+        row.querySelector(".remove-row-btn").addEventListener("click", () => {
+          if (container.children.length > 1) {
+            row.remove();
+            renumberVocabRows();
+          }
+        });
+
+        container.appendChild(row);
+        renumberVocabRows();
+      }
+
+      function renumberVocabRows() {
+        const rows = [...$("vocabItemsContainer").children];
+        rows.forEach((row, idx) => {
+          row.querySelector(".vocab-row-num").textContent = `Ord ${idx + 1} av ${rows.length}`;
+          row.querySelector(".remove-row-btn").disabled = rows.length <= 1;
+        });
+        $("addVocabRowBtn").disabled = rows.length >= MAX_VOCAB_ITEMS;
+      }
+
+      $("addVocabRowBtn").addEventListener("click", () => createVocabRow());
+
+      function resetForm() {
+        editingPostId = null;
+        preparedImage = null;
+        $("postForm").reset();
+        $("editBanner").classList.add("hidden");
+        $("formHeading").textContent = "Nytt inlägg";
+        $("submitBtn").textContent = "Publicera till GitHub";
+        $("imgPreviewBox").classList.add("hidden");
+        $("vocabItemsContainer").innerHTML = "";
+        createVocabRow();
+        syncTypeUI();
+        updateTextcardPreview();
+        updateQuizCorrectPreview();
+      }
+
+      $("cancelEditBtn").addEventListener("click", () => {
+        resetForm();
+        setStatus("Redigering avbruten.");
+      });
+      $("resetFormBtn").addEventListener("click", () => {
+        resetForm();
+        setStatus("");
+      });
+
+      function startEditingPost(post) {
+        resetForm();
+        editingPostId = post.id;
+        $("editBanner").classList.remove("hidden");
+        $("editIdLabel").textContent = post.id;
+        $("formHeading").textContent = "Redigera inlägg";
+        $("submitBtn").textContent = "Spara ändringar till GitHub";
+
+        $("type").value = post.type || "post";
+        $("category").value = post.category || "";
+        $("startDate").value = post.startDate || "";
+        $("endDate").value = post.endDate || "";
+        $("yearly").checked = Boolean(post.yearly);
+
+        const postLangs = Array.isArray(post.languages) ? post.languages : [];
+        document.querySelectorAll("#langCheckboxes input").forEach((cb) => {
+          cb.checked = postLangs.includes(cb.value);
+        });
+
+        if (post.type === "post") {
+          $("postTitle").value = post.title || "";
+          $("postBody").value = post.body || "";
+          $("imagePath").value = post.image || "";
+          $("imageAlt").value = post.imageAlt || "";
+        } else if (post.type === "textcard") {
+          $("tcTheme").value = post.theme || "default";
+          $("tcDeco").value = post.decorativeChar || "";
+          $("tcHighlight").value = post.highlight || "";
+          $("tcTitle").value = post.title || "";
+          $("tcBody").value = post.body || "";
+        } else if (post.type === "vocab") {
+          $("vocabPrimaryLang").value = post.primaryLanguage || postLangs[0] || "ru";
+          $("vocabTitle").value = post.title || "";
+          $("vocabTeaser").value = Array.isArray(post.teaserWords) ? post.teaserWords.join(", ") : "";
+          $("vocabItemsContainer").innerHTML = "";
+          const items = Array.isArray(post.items) && post.items.length > 0 ? post.items.slice(0, MAX_VOCAB_ITEMS) : [{}];
+          items.forEach((item) => createVocabRow(item));
+        } else if (post.type === "quiz") {
+          $("quizQuestion").value = post.question || "";
+          $("quizOptions").value = Array.isArray(post.options) ? post.options.join("\n") : "";
+          $("quizCorrect").value = Number(post.correctIndex) || 0;
+          $("quizExplanation").value = post.explanation || "";
+        }
+
+        syncTypeUI();
+        updateTextcardPreview();
+        updateQuizCorrectPreview();
+        $("editorCard").scrollIntoView({ behavior: "smooth" });
+        setStatus(`Redigerar ${post.id}. Gör dina ändringar och klicka på Spara.`);
+      }
+
+      /* ==========================================
+         Spara nytt eller redigerat inlägg
+         ========================================== */
+      $("postForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (isCompressing) {
+          setStatus("Vänta tills bildkomprimeringen är klar.", "err");
+          return;
+        }
+
+        const btn = $("submitBtn");
+        btn.disabled = true;
+        setStatus("Validerar och arbetar…");
+
+        try {
+          const { branch } = getGhConfig();
+          const type = $("type").value;
+          const startDate = $("startDate").value || "";
+          const endDate = $("endDate").value || "";
+          const yearly = $("yearly").checked;
+
+          if (!yearly && startDate && endDate && startDate > endDate) {
+            throw new Error("Slutdatum kan inte ligga före startdatum (om inlägget inte upprepas årligen).");
+          }
+
+          let languages = [];
+          if (type === "vocab") {
+            languages = [$("vocabPrimaryLang").value];
+          } else {
+            languages = [...document.querySelectorAll("#langCheckboxes input:checked")].map((cb) => cb.value);
+            if (!languages.some((l) => CORE_LANGS.includes(l))) {
+              throw new Error("Välj minst ett huvudspråk (ryska, isländska, tyska eller spanska) så att inlägget kommer med i språkmixen.");
+            }
+          }
+
+          // Bygg och validera typspecifika fält innan nätverksanrop
+          const typeFields = {};
+          if (type === "post") {
+            const title = $("postTitle").value.trim();
+            const body = $("postBody").value.trim();
+            if (!title && !body) {
+              throw new Error("Fyll i minst en rubrik eller brödtext.");
+            }
+            typeFields.title = title;
+            typeFields.body = body;
+            typeFields.imageAlt = $("imageAlt").value.trim();
+          } else if (type === "textcard") {
+            const highlight = $("tcHighlight").value.trim();
+            const title = $("tcTitle").value.trim();
+            if (!highlight && !title) {
+              throw new Error("Fyll i minst blickfång eller underrubrik för textkortet.");
+            }
+            typeFields.theme = $("tcTheme").value || "default";
+            typeFields.decorativeChar = $("tcDeco").value.trim();
+            typeFields.highlight = highlight;
+            typeFields.title = title;
+            typeFields.body = $("tcBody").value.trim();
+          } else if (type === "vocab") {
+            const primaryLang = $("vocabPrimaryLang").value;
+            const rawItems = [...$("vocabItemsContainer").children].map((row) => ({
+              itemId: row.dataset.itemId,
+              word: row.querySelector(".v-word").value.trim(),
+              translation: row.querySelector(".v-trans").value.trim(),
+              wordTag: row.querySelector(".v-tag").value,
+              note: row.querySelector(".v-note").value.trim()
+            }));
+            const filledItems = rawItems.filter((item) => item.word || item.translation);
+            if (filledItems.length === 0) {
+              throw new Error("Lägg till minst ett ord i glosövningen.");
+            }
+            if (filledItems.some((item) => !item.word || !item.translation)) {
+              throw new Error("Varje påbörjad glosrad måste ha både ord och översättning.");
+            }
+            const manualTeaser = $("vocabTeaser").value.split(",").map((s) => s.trim()).filter(Boolean);
+            typeFields.primaryLanguage = primaryLang;
+            typeFields.title = $("vocabTitle").value.trim();
+            typeFields.teaserWords = manualTeaser.length > 0 ? manualTeaser : filledItems.slice(0, 3).map((i) => i.word);
+            typeFields.items = filledItems.slice(0, MAX_VOCAB_ITEMS);
+          } else if (type === "quiz") {
+            const question = $("quizQuestion").value.trim();
+            const options = $("quizOptions").value.split("\n").map((s) => s.trim()).filter(Boolean);
+            const correctIndex = Number($("quizCorrect").value);
+            if (!question) throw new Error("Ange en fråga för snabbquizet.");
+            if (options.length < 2) throw new Error("Ange minst två svarsalternativ (ett per rad).");
+            if (!Number.isInteger(correctIndex) || correctIndex < 0 || correctIndex >= options.length) {
+              throw new Error(`Rätt svarsindex måste vara ett heltal mellan 0 och ${options.length - 1}.`);
+            }
+            typeFields.question = question;
+            typeFields.options = options;
+            typeFields.correctIndex = correctIndex;
+            typeFields.explanation = $("quizExplanation").value.trim();
+          }
+
+          // Ladda upp eventuell bild först
+          if (type === "post") {
+            let finalImagePath = $("imagePath").value.trim();
+            if (preparedImage) {
+              setStatus("Laddar upp komprimerad bild till GitHub…");
+              finalImagePath = `images/${preparedImage.filename}`;
+              await ghFetch(finalImagePath, {
+                method: "PUT",
+                body: JSON.stringify({
+                  message: `Lägg till bild: ${preparedImage.filename}`,
+                  content: preparedImage.base64,
+                  branch
+                })
+              });
+            }
+            typeFields.image = finalImagePath;
+          }
+
+          setStatus("Hämtar senaste posts.json…");
+          const { posts, sha } = await fetchPostsFile();
+          const existing = editingPostId ? posts.find((p) => p.id === editingPostId) : null;
+
+          const record = {
+            id: existing ? existing.id : `p_${Date.now()}`,
+            createdAt: existing ? existing.createdAt : getLocalISODate(),
+            type,
+            languages,
+            category: $("category").value.trim(),
+            startDate,
+            endDate,
+            yearly,
+            ...typeFields
+          };
+
+          let commitMsg = "";
+          if (existing) {
+            const idx = posts.findIndex((p) => p.id === existing.id);
+            posts[idx] = record;
+            commitMsg = `Uppdatera inlägg (${type}): ${getPostSummaryTitle(record)}`;
+          } else {
+            posts.unshift(record);
+            commitMsg = `Nytt inlägg (${type}): ${getPostSummaryTitle(record)}`;
+          }
+
+          setStatus("Sparar posts.json…");
+          await savePostsFile(posts, sha, commitMsg);
+
+          cachedPosts = posts;
+          renderPostList();
+          resetForm();
+          setStatus(
+            `${existing ? "Ändringar sparade" : "Publicerat"}! (${record.id})\nGitHub Pages uppdateras normalt inom ~1 minut.`,
+            "ok"
+          );
+        } catch (err) {
+          setStatus(`Fel: ${err.message}`, "err");
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      /* ==========================================
+         Inläggslista
+         ========================================== */
+      function getPostSummaryTitle(post) {
+        return post.title || post.highlight || post.question || post.id;
+      }
+
+      function getSearchableText(post) {
+        const parts = [
+          post.id,
+          post.title,
+          post.highlight,
+          post.body,
+          post.question,
+          post.explanation,
+          post.category,
+          ...(post.languages || []),
+          ...(post.teaserWords || []),
+          ...((post.items || []).flatMap((i) => [i.word, i.translation, i.note]))
+        ];
+        return parts.filter(Boolean).join(" ").toLowerCase();
+      }
+
+      function formatSchedule(post) {
+        if (!post.startDate && !post.endDate) return "";
+        const range = `${post.startDate || "direkt"} → ${post.endDate || "tills vidare"}`;
+        return post.yearly ? `Årligen: ${range}` : range;
+      }
+
+      function renderPostList() {
+        const listEl = $("postList");
+        const q = $("searchInput").value.trim().toLowerCase();
+        const fType = $("filterType").value;
+        const fLang = $("filterLang").value;
+
+        const filtered = cachedPosts.filter((p) => {
+          if (fType !== "all" && p.type !== fType) return false;
+          if (fLang !== "all" && !(Array.isArray(p.languages) && p.languages.includes(fLang))) return false;
+          if (q && !getSearchableText(p).includes(q)) return false;
+          return true;
+        });
+
+        $("listCount").textContent = `(${filtered.length} av ${cachedPosts.length})`;
+
+        if (filtered.length === 0) {
+          listEl.innerHTML = `<div class="empty-list">Inga inlägg matchar filtret.</div>`;
+          return;
+        }
+
+        listEl.innerHTML = "";
+        filtered.forEach((post) => {
+          const row = document.createElement("div");
+          row.className = "post-row";
+
+          const flags = (post.languages || []).map((l) => LANG_FLAGS[l] || l).join(" ");
+          const sched = formatSchedule(post);
+          const extraCount = post.type === "vocab" && Array.isArray(post.items)
+            ? `<span class="pill">${post.items.length} ord</span>`
+            : "";
+
+          row.innerHTML = `
+            <div class="post-row-main">
+              <div class="post-row-title">${escapeHtml(getPostSummaryTitle(post))}</div>
+              <div class="post-row-meta">
+                <span class="pill">${escapeHtml(TYPE_LABELS[post.type] || post.type)}</span>
+                ${flags ? `<span class="pill">${flags}</span>` : ""}
+                ${extraCount}
+                ${post.category ? `<span class="pill">${escapeHtml(post.category)}</span>` : ""}
+                ${sched ? `<span class="pill pill-sched">${escapeHtml(sched)}</span>` : ""}
+                <span>Skapad: ${escapeHtml(post.createdAt || "–")}</span>
+              </div>
+            </div>
+            <div class="post-row-actions">
+              <button type="button" class="btn-secondary btn-small edit-btn">Redigera</button>
+              <button type="button" class="btn-danger btn-small del-btn">Radera</button>
+            </div>
+          `;
+
+          row.querySelector(".edit-btn").addEventListener("click", () => startEditingPost(post));
+          const delBtn = row.querySelector(".del-btn");
+          delBtn.addEventListener("click", () => deletePost(post, delBtn));
+          listEl.appendChild(row);
+        });
+      }
+
+      async function deletePost(post, delBtn) {
+        const title = getPostSummaryTitle(post);
+        if (!confirm(`Vill du verkligen radera inlägget?\n\n"${title}" (${post.id})`)) return;
+
+        delBtn.disabled = true;
+        setStatus(`Raderar ${post.id}…`);
+        try {
+          const { posts, sha } = await fetchPostsFile();
+          const updated = posts.filter((p) => p.id !== post.id);
+          await savePostsFile(updated, sha, `Radera inlägg: ${title}`);
+          cachedPosts = updated;
+          if (editingPostId === post.id) resetForm();
+          renderPostList();
+          setStatus(`Raderade inlägget (${post.id}).`, "ok");
+        } catch (err) {
+          delBtn.disabled = false;
+          setStatus(`Kunde inte radera: ${err.message}`, "err");
+        }
+      }
+
+      async function loadAllPosts() {
+        $("connInfo").textContent = "Hämtar posts.json…";
+        try {
+          const { posts } = await fetchPostsFile();
+          cachedPosts = posts;
+          renderPostList();
+          $("connInfo").textContent = `Ansluten – ${posts.length} inlägg inlästa.`;
+        } catch (err) {
+          $("connInfo").textContent = `Fel: ${err.message}`;
+        }
+      }
+
+      $("loadPostsBtn").addEventListener("click", loadAllPosts);
+      $("refreshListBtn").addEventListener("click", loadAllPosts);
+      ["searchInput", "filterType", "filterLang"].forEach((id) => {
+        $(id).addEventListener("input", renderPostList);
+        $(id).addEventListener("change", renderPostList);
+      });
+
+      resetForm();
+      if ($("ghOwner").value && $("ghRepo").value && $("ghToken").value) {
+        loadAllPosts();
+      }
+    })();
+  </script>
+</body>
+</html>

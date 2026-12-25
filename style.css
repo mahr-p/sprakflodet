@@ -1,0 +1,860 @@
+:root {
+  --bg: #f4f1ea;
+  --surface: #ffffff;
+  --surface-soft: #faf8f3;
+  --text: #1f2421;
+  --muted: #626965;
+  --border: #dfd9cc;
+  --accent: #526b50;
+  --accent-dark: #3f543e;
+  --terracotta: #984f3f;
+  --radius: 16px;
+  --shadow: 0 2px 12px rgba(31, 36, 33, 0.06);
+
+  /* Kantfärger för glosövningar (wordTag) */
+  --tag-masc: #3b82f6;
+  --tag-fem: #c2594a;
+  --tag-neut: #596f54;
+  --tag-verb: #d4942a;
+  --tag-adj: #8b5cf6;
+  --tag-adv: #0d9488;
+  --tag-phrase: #78716c;
+  --tag-other: #9ca3af;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* Toppmeny */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(244, 241, 234, 0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+
+.topbar-inner {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 0.75rem 1rem 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.brand {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.top-actions {
+  display: flex;
+  gap: 0.45rem;
+}
+
+.icon-pill {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 0.4rem 0.75rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.icon-pill[aria-pressed="true"],
+.icon-pill[aria-expanded="true"] {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+.count-badge {
+  background: rgba(0, 0, 0, 0.08);
+  padding: 0.05rem 0.4rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+}
+
+.icon-pill[aria-pressed="true"] .count-badge {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* Filterrad */
+.filter-bar {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 0.25rem 1rem 0.65rem;
+  display: flex;
+  gap: 0.45rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.filter-bar::-webkit-scrollbar { display: none; }
+
+.filter-chip {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  border-radius: 999px;
+  padding: 0.32rem 0.8rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.filter-chip.is-active {
+  background: var(--text);
+  color: #fff;
+  border-color: var(--text);
+}
+
+/* Språkmix-panel */
+.mix-panel {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+.mix-panel-inner {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.mix-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.mix-header h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1.05rem;
+}
+
+.mix-header p {
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+.slider-list {
+  margin: 1rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.slider-row {
+  display: grid;
+  grid-template-columns: 120px 1fr 74px;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.slider-row input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+.slider-val {
+  text-align: right;
+  font-size: 0.8rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.mix-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* Huvudcontainer och flöde */
+.container {
+  max-width: 540px;
+  margin: 0 auto;
+  padding: 1rem 0.85rem 3rem;
+}
+
+.feed {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+/* Gemensam kortdesign */
+.post-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.post-meta {
+  padding: 0.75rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+}
+
+.lang-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  align-items: center;
+}
+
+.lang-pill {
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 0.15rem 0.55rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.category-tag {
+  color: var(--muted);
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-weight: 700;
+}
+
+.fresh-pill {
+  background: #e6efe5;
+  color: var(--accent-dark);
+  border-radius: 999px;
+  padding: 0.12rem 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+/* Bildinlägg */
+.post-image-wrap {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: #e9e4d9;
+  overflow: hidden;
+}
+
+.post-image-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.post-content {
+  padding: 1rem 1.1rem 0.85rem;
+}
+
+.post-title {
+  margin: 0 0 0.45rem;
+  font-size: 1.15rem;
+  line-height: 1.3;
+}
+
+.post-body {
+  margin: 0;
+  font-size: 0.96rem;
+  color: #2f3532;
+  white-space: pre-line;
+}
+
+/* Grafiskt textkort (Instagram-format utan bild) */
+.textcard-visual {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  min-height: 280px;
+  padding: 2rem 1.6rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  overflow: hidden;
+  color: #f9f7f2;
+  background: linear-gradient(135deg, #4b6149, #2f402e);
+}
+
+.textcard-visual.theme-nordic-winter {
+  background: linear-gradient(140deg, #2c4251, #1b2832);
+}
+.textcard-visual.theme-ru {
+  background: linear-gradient(140deg, #7f3b31, #4a201b);
+}
+.textcard-visual.theme-is {
+  background: linear-gradient(140deg, #355269, #1f3344);
+}
+.textcard-visual.theme-de {
+  background: linear-gradient(140deg, #526b50, #314230);
+}
+.textcard-visual.theme-es {
+  background: linear-gradient(140deg, #9b5a34, #63341b);
+}
+.textcard-visual.theme-pie {
+  background: linear-gradient(140deg, #6b5b45, #3f3426);
+}
+
+.textcard-deco {
+  position: absolute;
+  right: -0.06em;
+  bottom: -0.18em;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 13rem;
+  line-height: 1;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.11);
+  pointer-events: none;
+  user-select: none;
+}
+
+.textcard-kicker {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  opacity: 0.82;
+  margin-bottom: 0.65rem;
+  font-weight: 700;
+}
+
+.textcard-highlight {
+  position: relative;
+  z-index: 1;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.55rem, 6vw, 2.2rem);
+  line-height: 1.22;
+  font-weight: 700;
+  margin: 0 0 0.75rem;
+}
+
+.textcard-subtitle {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  font-size: 1rem;
+  opacity: 0.92;
+  max-width: 30ch;
+}
+
+/* Sidfot på vanliga inlägg */
+.post-footer {
+  padding: 0.55rem 1rem 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid #f0ece3;
+}
+
+.action-group {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.reaction-btn {
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.reaction-btn.is-active {
+  background: #fdf2e9;
+  border-color: #dfb28b;
+  color: #8c4819;
+}
+
+.reaction-btn.is-liked {
+  background: #fbeeed;
+  border-color: #dfa8a2;
+  color: #9b2c2c;
+}
+
+/* ==========================================
+   GLOSÖVNING (Teaser + Aktiv övning + Sammanställning)
+   ========================================== */
+.vocab-teaser {
+  padding: 1.5rem 1.25rem 1.35rem;
+  text-align: center;
+  background: linear-gradient(180deg, #faf8f3 0%, #ffffff 100%);
+  cursor: pointer;
+}
+
+.vocab-big-flag {
+  font-size: 4.1rem;
+  line-height: 1;
+  margin-bottom: 0.65rem;
+  display: block;
+}
+
+.vocab-teaser-kicker {
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  font-weight: 800;
+}
+
+.vocab-teaser-title {
+  margin: 0.25rem 0 0.85rem;
+  font-size: 1.25rem;
+}
+
+.teaser-words {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.45rem;
+  margin-bottom: 1.15rem;
+}
+
+.teaser-word-pill {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.28rem 0.75rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.vocab-done-badge {
+  display: inline-block;
+  margin-bottom: 0.65rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--accent-dark);
+  background: #e6efe5;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+}
+
+/* Aktivt gloskort */
+.vocab-stage {
+  padding: 1rem 1.1rem 1.15rem;
+  border-left: 6px solid var(--tag-other);
+  border-top: 3px solid var(--tag-other);
+  transition: border-color 0.2s ease;
+}
+
+.vocab-stage[data-tag="masc"]   { border-color: var(--tag-masc); }
+.vocab-stage[data-tag="fem"]    { border-color: var(--tag-fem); }
+.vocab-stage[data-tag="neut"]   { border-color: var(--tag-neut); }
+.vocab-stage[data-tag="verb"]   { border-color: var(--tag-verb); }
+.vocab-stage[data-tag="adj"]    { border-color: var(--tag-adj); }
+.vocab-stage[data-tag="adv"]    { border-color: var(--tag-adv); }
+.vocab-stage[data-tag="phrase"] { border-color: var(--tag-phrase); }
+
+.vocab-stage-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.vocab-corner-lang {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.word-tag-label {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.15rem 0.5rem;
+  border-radius: 6px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.vocab-progress {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.vocab-word-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  margin: 0.8rem 0 1.1rem;
+  text-align: center;
+}
+
+.vocab-word {
+  margin: 0;
+  font-size: clamp(1.6rem, 6vw, 2.05rem);
+  line-height: 1.2;
+}
+
+.audio-btn {
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  font-size: 1.05rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.audio-btn:hover { background: #ece8de; }
+.audio-btn.small { width: 32px; height: 32px; font-size: 0.9rem; }
+
+/* Utfällbart svar – mjuk höjdanimation utan risk för klippt text */
+.vocab-answer-drawer {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.26s ease, opacity 0.22s ease, margin 0.22s ease;
+  margin-bottom: 0;
+}
+
+.vocab-answer-inner {
+  overflow: hidden;
+}
+
+.vocab-answer-drawer.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  margin-bottom: 1rem;
+}
+
+.vocab-answer-box {
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.9rem 1rem;
+  text-align: center;
+}
+
+.vocab-translation {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0;
+}
+
+.vocab-note {
+  margin: 0.45rem 0 0;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.vocab-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  margin-top: 0.65rem;
+}
+
+/* Sammanställning efter sista ordet */
+.vocab-summary {
+  padding: 1.1rem;
+}
+
+.vocab-summary h3 {
+  margin: 0 0 0.2rem;
+  font-size: 1.1rem;
+}
+
+.summary-list {
+  list-style: none;
+  padding: 0;
+  margin: 0.85rem 0 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.summary-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.65rem 0.75rem;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--tag-other);
+  border-radius: 10px;
+}
+
+.summary-item[data-tag="masc"]   { border-left-color: var(--tag-masc); }
+.summary-item[data-tag="fem"]    { border-left-color: var(--tag-fem); }
+.summary-item[data-tag="neut"]   { border-left-color: var(--tag-neut); }
+.summary-item[data-tag="verb"]   { border-left-color: var(--tag-verb); }
+.summary-item[data-tag="adj"]    { border-left-color: var(--tag-adj); }
+.summary-item[data-tag="adv"]    { border-left-color: var(--tag-adv); }
+.summary-item[data-tag="phrase"] { border-left-color: var(--tag-phrase); }
+
+.summary-word {
+  font-weight: 700;
+  font-size: 0.98rem;
+}
+
+.summary-trans {
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.summary-item-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-shrink: 0;
+}
+
+/* ==========================================
+   SNABBQUIZ (Neutral styling – ingen färgkodning per ordgrupp)
+   ========================================== */
+.quiz-body {
+  padding: 0.25rem 1.1rem 1.1rem;
+}
+
+.quiz-question {
+  margin: 0 0 0.9rem;
+  font-size: 1.08rem;
+  font-weight: 700;
+  line-height: 1.38;
+}
+
+.quiz-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.quiz-opt-btn {
+  width: 100%;
+  text-align: left;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-soft);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.94rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.quiz-opt-btn:hover:not(:disabled) {
+  background: #efeae0;
+}
+
+.quiz-opt-btn.is-correct {
+  background: #e6f2e6;
+  border-color: #4d8b55;
+  color: #1f4b25;
+  font-weight: 700;
+}
+
+.quiz-opt-btn.is-wrong {
+  background: #fbeaea;
+  border-color: #c85a53;
+  color: #7a231e;
+}
+
+.quiz-explanation {
+  margin-top: 0.85rem;
+  padding: 0.8rem 0.9rem;
+  border-radius: 10px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  font-size: 0.9rem;
+  color: #2f3532;
+}
+
+/* Knappar */
+.primary-btn {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 0.65rem 1.1rem;
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.primary-btn:hover { background: var(--accent-dark); }
+
+.secondary-btn {
+  background: var(--surface-soft);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.65rem 1.05rem;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ghost-btn {
+  background: none;
+  border: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0.35rem 0.5rem;
+}
+
+/* Pauskort efter 40 inlägg */
+.pause-card {
+  margin-top: 1.5rem;
+  background: var(--surface);
+  border: 2px dashed var(--border);
+  border-radius: var(--radius);
+  padding: 1.6rem 1.25rem;
+  text-align: center;
+}
+
+.pause-icon {
+  font-size: 2rem;
+  margin-bottom: 0.4rem;
+}
+
+.pause-card h2 {
+  margin: 0 0 0.35rem;
+  font-size: 1.2rem;
+}
+
+.pause-actions {
+  margin-top: 1.1rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+}
+
+/* Sparade-vy */
+.saved-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-bottom: 1rem;
+}
+.saved-header h2 { margin: 0; font-size: 1.25rem; }
+.saved-tabs { display: flex; gap: 0.45rem; }
+
+.saved-vocab-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--tag-other);
+  border-radius: 14px;
+  padding: 0.9rem 1rem;
+  box-shadow: var(--shadow);
+}
+.saved-vocab-card[data-tag="masc"]   { border-left-color: var(--tag-masc); }
+.saved-vocab-card[data-tag="fem"]    { border-left-color: var(--tag-fem); }
+.saved-vocab-card[data-tag="neut"]   { border-left-color: var(--tag-neut); }
+.saved-vocab-card[data-tag="verb"]   { border-left-color: var(--tag-verb); }
+.saved-vocab-card[data-tag="adj"]    { border-left-color: var(--tag-adj); }
+.saved-vocab-card[data-tag="adv"]    { border-left-color: var(--tag-adv); }
+.saved-vocab-card[data-tag="phrase"] { border-left-color: var(--tag-phrase); }
+
+.empty-state {
+  text-align: center;
+  padding: 2.5rem 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--muted);
+}
+
+.sentinel {
+  height: 2px;
+  margin-top: 1rem;
+}
+
+/* Toast-notis */
+.toast {
+  position: fixed;
+  bottom: 1.25rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--text);
+  color: #fff;
+  padding: 0.6rem 1.1rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  z-index: 60;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+
+.single-post-note {
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin: 0.5rem 0 0;
+}

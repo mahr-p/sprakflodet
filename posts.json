@@ -1,0 +1,100 @@
+[
+  {
+    "id": "p_1735128000001",
+    "createdAt": "2026-12-25",
+    "type": "post",
+    "languages": ["ru", "sv", "en"],
+    "category": "etymologi",
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "image": "images/ryska-fonster.webp",
+    "imageAlt": "Ett frostigt träfönster med utblick mot vinterlandskap",
+    "title": "Fönstret som ett öga i väggen",
+    "body": "Ryskans ord för fönster, окно́ (oknó), kommer från det gamla ordet око (öga). Samma bildliga tänk finns i fornnordiskans vindauga – 'vindöga' – som lånades in i engelskan och blev window. Medan svenskan senare tog in fönster från latinets fenestra har både ryskan och engelskan behållit ögat kvar i ordet."
+  },
+  {
+    "id": "p_1735128000002",
+    "createdAt": "2026-12-20",
+    "type": "textcard",
+    "languages": ["is", "de", "sv", "en"],
+    "category": "språkhistoria",
+    "startDate": "2026-12-01",
+    "endDate": "2026-12-31",
+    "yearly": true,
+    "theme": "nordic-winter",
+    "decorativeChar": "Þ",
+    "highlight": "Jól · Jul · Yule",
+    "title": "Varför heter det jul i norr men Weihnachten i Tyskland?",
+    "body": "Isländskans jól (som alltid står i plural, precis som förr i svenskan) delar rötter med svenskans jul och engelskans Yule – ett förkristet ord för midvinterfesten. I tyskan tog i stället det kristna uttrycket ze den wīhen nahten ('under de heliga nätterna') över och smälte samman till Weihnachten."
+  },
+  {
+    "id": "p_1735128000003",
+    "createdAt": "2026-12-24",
+    "type": "vocab",
+    "languages": ["ru"],
+    "primaryLanguage": "ru",
+    "category": "basord",
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "title": "5 ryska vardagsord",
+    "teaserWords": ["окно́", "кни́га", "кра́сный"],
+    "items": [
+      {
+        "itemId": "v_ru_001",
+        "word": "окно́",
+        "translation": "fönster",
+        "wordTag": "neut",
+        "note": "Betoningen ligger på sista o:et, så det första uttalas ungefär som ett a (akanje)."
+      },
+      {
+        "itemId": "v_ru_002",
+        "word": "кни́га",
+        "translation": "bok",
+        "wordTag": "fem",
+        "note": "Plural: кни́ги."
+      },
+      {
+        "itemId": "v_ru_003",
+        "word": "стол",
+        "translation": "bord",
+        "wordTag": "masc",
+        "note": "Ingår även i sammansättningar som пи́сьменный стол (skrivbord)."
+      },
+      {
+        "itemId": "v_ru_004",
+        "word": "говори́ть",
+        "translation": "att tala, prata",
+        "wordTag": "verb",
+        "note": "Imperfektivt verb. Exempel: Я говорю́ по-ру́сски."
+      },
+      {
+        "itemId": "v_ru_005",
+        "word": "кра́сный",
+        "translation": "röd",
+        "wordTag": "adj",
+        "note": "Betydde ursprungligen 'vacker' – därav Röda torget (Кра́сная пло́щадь)."
+      }
+    ]
+  },
+  {
+    "id": "p_1735128000004",
+    "createdAt": "2026-12-22",
+    "type": "quiz",
+    "languages": ["es"],
+    "category": "etymologi",
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "question": "Många spanska ord på al- och a- kommer från arabiskan. Vilket av dessa är en falsk vän med latinskt ursprung?",
+    "options": [
+      "almohada (kudde)",
+      "azúcar (socker)",
+      "alcalde (borgmästare)",
+      "almuerzo (lunch)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Almuerzo kommer från latinets admordium ('en tugga'), inte från arabiskan – trots att det börjar på al-. De övriga tre är arabiska lånord."
+  }
+]
