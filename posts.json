@@ -1,24 +1,10 @@
 [
   {
-    "id": "p_1735128000001",
-    "createdAt": "2026-12-25",
-    "type": "post",
-    "languages": ["ru", "sv", "en"],
-    "category": "etymologi",
-    "startDate": "",
-    "endDate": "",
-    "yearly": false,
-    "image": "images/ryska-fonster.webp",
-    "imageAlt": "Ett frostigt träfönster med utblick mot vinterlandskap",
-    "title": "Fönstret som ett öga i väggen",
-    "body": "Ryskans ord för fönster, окно́ (oknó), kommer från det gamla ordet око (öga). Samma bildliga tänk finns i fornnordiskans vindauga – 'vindöga' – som lånades in i engelskan och blev window. Medan svenskan senare tog in fönster från latinets fenestra har både ryskan och engelskan behållit ögat kvar i ordet."
-  },
-  {
-    "id": "p_1735128000002",
-    "createdAt": "2026-12-20",
+    "id": "p_start_001",
+    "createdAt": "2026-12-24",
     "type": "textcard",
     "languages": ["is", "de", "sv", "en"],
-    "category": "språkhistoria",
+    "category": "jul",
     "startDate": "2026-12-01",
     "endDate": "2026-12-31",
     "yearly": true,
@@ -26,11 +12,116 @@
     "decorativeChar": "Þ",
     "highlight": "Jól · Jul · Yule",
     "title": "Varför heter det jul i norr men Weihnachten i Tyskland?",
-    "body": "Isländskans jól (som alltid står i plural, precis som förr i svenskan) delar rötter med svenskans jul och engelskans Yule – ett förkristet ord för midvinterfesten. I tyskan tog i stället det kristna uttrycket ze den wīhen nahten ('under de heliga nätterna') över och smälte samman till Weihnachten."
+    "body": "Isländskans jól (som står i plural, precis som förr i svenskan) delar rötter med svenskans jul och engelskans Yule – ett förkristet ord för midvinterfesten. I tyskan tog i stället det kristna uttrycket ze den wīhen nahten ('under de heliga nätterna') över och smälte samman till Weihnachten."
   },
   {
-    "id": "p_1735128000003",
-    "createdAt": "2026-12-24",
+    "id": "p_start_002",
+    "createdAt": "2026-12-23",
+    "type": "textcard",
+    "languages": ["ru", "sv", "en"],
+    "category": "etymologi",
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "theme": "ru",
+    "decorativeChar": "Ж",
+    "highlight": "окно́ · око · window",
+    "title": "Fönstret som ett öga i väggen",
+    "body": "Ryskans ord för fönster, окно́ (oknó), är bildat av det gamla ordet око (öga). Samma bildliga tänk finns i fornnordiskans vindauga – 'vindöga' – som lånades in i engelskan och blev window. Svenskan bytte senare ut ordet mot fönster (från latinets fenestra), medan ryskan och engelskan behöll ögat kvar."
+  },
+  {
+    "id": "p_start_003",
+    "createdAt": "2026-11-18",
+    "type": "textcard",
+    "languages": ["ru", "is", "de", "es", "sv", "en"],
+    "category": "urindoeuropeiska",
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "theme": "pie",
+    "decorativeChar": "*",
+    "highlight": "namn · nafn · Name · nombre · и́мя",
+    "title": "Ett enda ord för 'namn' som överlevt i tusentals år",
+    "body": "Urindoeuropeiskans rekonstruerade rot för 'namn' har visat sig ovanligt slitstark. Den lever fortfarande vidare i svenska namn, engelska name, tyska Name, isländska nafn, spanska nombre och ryska и́мя (ímja). Trots olika alfabet och årtusenden av ljudförändringar går släktskapet fortfarande att skönja."
+  },
+  {
+    "id": "p_start_004",
+    "createdAt": "2026-12-20",
+    "type": "textcard",
+    "languages": ["de", "en", "sv"],
+    "category": "ordjämförelse",
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "theme": "de",
+    "decorativeChar": "ß",
+    "highlight": "Gift vs. gift",
+    "title": "Samma ord – två helt olika resultat",
+    "body": "Tyskans das Gift (gift) och engelskans gift (gåva) kommer från samma germanska grundord med betydelsen 'det som ges'. I tyskan – och därifrån in i svenskan – gled betydelsen mot 'en given dos' och senare specifikt en skadlig dos eller medicin. En klassisk falsk vän som visar hur ord kan byta värdeladdning."
+  },
+  {
+    "id": "p_start_005",
+    "createdAt": "2026-11-12",
+    "type": "textcard",
+    "languages": ["is", "sv", "en"],
+    "category": "språkhistoria",
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "theme": "is",
+    "decorativeChar": "Ð",
+    "highlight": "þ & ð",
+    "title": "Två ljud som svenskan tappade men isländskan behöll",
+    "body": "Isländskans bokstäver þ (thorn) och ð (eth) återger två läspljud som fanns i fornsvenskan också. Under medeltiden smälte de hos oss samman med t och d (så þing blev ting och með blev med), medan engelskan har kvar samma ljud i ord som think och the."
+  },
+  {
+    "id": "p_start_006",
+    "createdAt": "2026-11-25",
+    "type": "textcard",
+    "languages": ["es", "sv", "en"],
+    "category": "språkhistoria",
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "theme": "es",
+    "decorativeChar": "Ñ",
+    "highlight": "fīlius → hijo · ferrum → hierro",
+    "title": "Varför så många spanska ord börjar på ett stumt h",
+    "body": "Latinska ord som började på f tappade ofta f-ljudet i tidig spanska. Det övergick i ett h-liknande andningsljud som så småningom tystnade – men bokstaven h fick stå kvar i skriften. Därför har latinets fīlius (son) blivit hijo och ferrum (järn) blivit hierro, medan senare lånade släktord som filiación och férrico behöll sitt f."
+  },
+  {
+    "id": "p_start_007",
+    "createdAt": "2026-11-05",
+    "type": "textcard",
+    "languages": ["ru", "de", "es", "sv", "en"],
+    "category": "urindoeuropeiska",
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "theme": "default",
+    "decorativeChar": "С",
+    "highlight": "сто · hundert · hundred",
+    "title": "Gränsen mellan k och s tvärs genom Europa",
+    "body": "Språkhistoriker brukar dela in indoeuropeiska språk efter vad som hände med vissa äldre k-ljud i ord som 'hundra'. I väst (kentumspråk) bevarades ett k- eller h-ljud – som i latinets centum (klassiskt uttalat med k), tyskans hundert, engelskans hundred och svenskans hundra. I spanskans ciento mjuknade k-ljudet först långt senare. I öst (satemspråk) blev ljudet i stället ett s, vilket syns i ryskans сто (sto)."
+  },
+  {
+    "id": "p_start_008",
+    "createdAt": "2026-11-01",
+    "type": "textcard",
+    "languages": ["de", "is", "sv", "en"],
+    "category": "sommar",
+    "startDate": "2026-06-01",
+    "endDate": "2026-06-30",
+    "yearly": true,
+    "theme": "de",
+    "decorativeChar": "S",
+    "highlight": "Sommersonnenwende",
+    "title": "Ett sommarinlägg som vilar till juni",
+    "body": "Tyskans Sommersonnenwende ('sommarsolvändning'), isländskans sumarsólstöður ('sommarsolstånd') och engelskans solstice (av latinets sol + sistere, 'solen står stilla') beskriver alla samma astronomiska ögonblick på sommaren. Det här inlägget är schemalagt att bara synas under juni – varje år."
+  },
+  {
+    "id": "p_start_009",
+    "createdAt": "2026-12-22",
     "type": "vocab",
     "languages": ["ru"],
     "primaryLanguage": "ru",
@@ -46,7 +137,7 @@
         "word": "окно́",
         "translation": "fönster",
         "wordTag": "neut",
-        "note": "Betoningen ligger på sista o:et, så det första uttalas ungefär som ett a (akanje)."
+        "note": "Betoningen ligger på sista o:et, så det första låter ungefär som ett a (akanje). Plural: о́кна."
       },
       {
         "itemId": "v_ru_002",
@@ -60,34 +151,184 @@
         "word": "стол",
         "translation": "bord",
         "wordTag": "masc",
-        "note": "Ingår även i sammansättningar som пи́сьменный стол (skrivbord)."
+        "note": "Ingår även i sammansättningar som пи́сьменный стол (skrivbord). Plural: столы́."
       },
       {
         "itemId": "v_ru_004",
         "word": "говори́ть",
         "translation": "att tala, prata",
         "wordTag": "verb",
-        "note": "Imperfektivt verb. Exempel: Я говорю́ по-ру́сски."
+        "note": "Imperfektivt verb. Exempel: Я говорю́ по-ру́сски (Jag talar ryska)."
       },
       {
         "itemId": "v_ru_005",
         "word": "кра́сный",
         "translation": "röd",
         "wordTag": "adj",
-        "note": "Betydde ursprungligen 'vacker' – därav Röda torget (Кра́сная пло́щадь)."
+        "note": "Betydde ursprungligen 'vacker' – därav Röda torget (Кра́сная пло́щадь), alltså 'Vackra torget'."
       }
     ]
   },
   {
-    "id": "p_1735128000004",
-    "createdAt": "2026-12-22",
+    "id": "p_start_010",
+    "createdAt": "2026-12-21",
+    "type": "vocab",
+    "languages": ["is"],
+    "primaryLanguage": "is",
+    "category": "basord",
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "title": "5 isländska ord med historia",
+    "teaserWords": ["tölva", "gluggi", "góðan dag"],
+    "items": [
+      {
+        "itemId": "v_is_001",
+        "word": "tölva",
+        "translation": "dator",
+        "wordTag": "fem",
+        "note": "Nybildning av tala (tal) och völva (sierska) – en 'talsierska'. Plural: tölvur."
+      },
+      {
+        "itemId": "v_is_002",
+        "word": "gluggi",
+        "translation": "fönster",
+        "wordTag": "masc",
+        "note": "Besläktat med svenskans glugg. Plural: gluggar."
+      },
+      {
+        "itemId": "v_is_003",
+        "word": "dýr",
+        "translation": "djur",
+        "wordTag": "neut",
+        "note": "Samma ord som svenskans djur, tyskans Tier och engelskans deer (hjortdjur). Plural: dýr."
+      },
+      {
+        "itemId": "v_is_004",
+        "word": "lesa",
+        "translation": "att läsa",
+        "wordTag": "verb",
+        "note": "Starkt verb. Exempel: Ég les bók (Jag läser en bok)."
+      },
+      {
+        "itemId": "v_is_005",
+        "word": "góðan dag",
+        "translation": "god dag",
+        "wordTag": "phrase",
+        "note": "Vanlig hälsning under dagen – böjt i ackusativ som en underförstådd önskan om 'en god dag'."
+      }
+    ]
+  },
+  {
+    "id": "p_start_011",
+    "createdAt": "2026-11-28",
+    "type": "vocab",
+    "languages": ["de"],
+    "primaryLanguage": "de",
+    "category": "basord",
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "title": "5 tyska sammansättningar och släktord",
+    "teaserWords": ["der Handschuh", "das Tier", "sprechen"],
+    "items": [
+      {
+        "itemId": "v_de_001",
+        "word": "der Handschuh",
+        "translation": "handsken",
+        "wordTag": "masc",
+        "note": "Bokstavligen 'handsko' (die Hand + der Schuh). Plural: die Handschuhe."
+      },
+      {
+        "itemId": "v_de_002",
+        "word": "die Schildkröte",
+        "translation": "sköldpaddan",
+        "wordTag": "fem",
+        "note": "Bokstavligen 'sköldpadddjur' (der Schild + die Kröte). Plural: die Schildkröten."
+      },
+      {
+        "itemId": "v_de_003",
+        "word": "das Tier",
+        "translation": "djuret",
+        "wordTag": "neut",
+        "note": "Släkt med svenskans djur och engelskans deer. Plural: die Tiere."
+      },
+      {
+        "itemId": "v_de_004",
+        "word": "sprechen",
+        "translation": "att tala",
+        "wordTag": "verb",
+        "note": "Starkt verb: ich spreche, du sprichst, er spricht. Besläktat med svenska språka."
+      },
+      {
+        "itemId": "v_de_005",
+        "word": "früh",
+        "translation": "tidigt / tidig",
+        "wordTag": "adv",
+        "note": "Används ofta som adverb ('tidigt') och syns i das Frühstück ('tidig bit' = frukost)."
+      }
+    ]
+  },
+  {
+    "id": "p_start_012",
+    "createdAt": "2026-11-22",
+    "type": "vocab",
+    "languages": ["es"],
+    "primaryLanguage": "es",
+    "category": "basord",
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "title": "5 spanska ord med arabiska och latinska rötter",
+    "teaserWords": ["el caballo", "la almohada", "hablar"],
+    "items": [
+      {
+        "itemId": "v_es_001",
+        "word": "el caballo",
+        "translation": "hästen",
+        "wordTag": "masc",
+        "note": "Från latinets vardagsord caballus (rid- eller arbetshäst), samma rot som svenskans kavaljer."
+      },
+      {
+        "itemId": "v_es_002",
+        "word": "la almohada",
+        "translation": "kudden",
+        "wordTag": "fem",
+        "note": "Från arabiskans al-muḫadda. Många spanska ord på al- eller a- är medeltida lånord."
+      },
+      {
+        "itemId": "v_es_003",
+        "word": "el azúcar",
+        "translation": "sockret",
+        "wordTag": "masc",
+        "note": "Från arabiskans as-sukkar. Oftast maskulinum (el azúcar), men femininum förekommer också."
+      },
+      {
+        "itemId": "v_es_004",
+        "word": "hablar",
+        "translation": "att tala",
+        "wordTag": "verb",
+        "note": "Från latinets fabulārī ('berätta historier'), där f blev stumt h. Jämför engelskans fable."
+      },
+      {
+        "itemId": "v_es_005",
+        "word": "siempre",
+        "translation": "alltid",
+        "wordTag": "adv",
+        "note": "Från latinets semper. Exempel: Siempre aprendo algo nuevo (Jag lär mig alltid något nytt)."
+      }
+    ]
+  },
+  {
+    "id": "p_start_013",
+    "createdAt": "2026-11-19",
     "type": "quiz",
     "languages": ["es"],
     "category": "etymologi",
     "startDate": "",
     "endDate": "",
     "yearly": false,
-    "question": "Många spanska ord på al- och a- kommer från arabiskan. Vilket av dessa är en falsk vän med latinskt ursprung?",
+    "question": "Många spanska ord på al- och a- kommer från arabiskan. Vilket av dessa är i stället en 'falsk vän' med latinskt ursprung?",
     "options": [
       "almohada (kudde)",
       "azúcar (socker)",
@@ -95,6 +336,63 @@
       "almuerzo (lunch)"
     ],
     "correctIndex": 3,
-    "explanation": "Almuerzo kommer från latinets admordium ('en tugga'), inte från arabiskan – trots att det börjar på al-. De övriga tre är arabiska lånord."
+    "explanation": "Almuerzo går tillbaka på ett latinskt ord för 'en tugga' (av admordēre, 'att bita i'), inte på arabiskan – trots att det börjar på al-. De övriga tre är arabiska lånord."
+  },
+  {
+    "id": "p_start_014",
+    "createdAt": "2026-11-29",
+    "type": "quiz",
+    "languages": ["de", "en", "sv"],
+    "category": "ljudlära",
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "question": "Den högtyska ljudskridningen förändrade p, t och k i många ord (t.ex. apple–Apfel, water–Wasser). Vad motsvarar engelskans 'book' i tyskan?",
+    "options": [
+      "Buch",
+      "Bock",
+      "Brot",
+      "Brücke"
+    ],
+    "correctIndex": 0,
+    "explanation": "Engelskans k i slutljud blev ofta ett ch-ljud i tyskan under ljudskridningen: book–Buch, make–machen och cook–kochen."
+  },
+  {
+    "id": "p_start_015",
+    "createdAt": "2026-11-15",
+    "type": "quiz",
+    "languages": ["is", "sv", "en"],
+    "category": "ordjämförelse",
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "question": "Isländskan skapar hellre egna ord än lånar in engelska termer. Vad betyder ordet sími egentligen från början?",
+    "options": [
+      "Blixt",
+      "Tråd",
+      "Röst",
+      "Vind"
+    ],
+    "correctIndex": 1,
+    "explanation": "Sími betyder numera 'telefon', men är ett återupplivat fornnordiskt ord som ursprungligen betydde 'tråd' eller 'snöre' – med tanke på telegraf- och telefontrådarna."
+  },
+  {
+    "id": "p_start_016",
+    "createdAt": "2026-12-18",
+    "type": "quiz",
+    "languages": ["ru", "sv", "en"],
+    "category": "grammatik",
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "question": "Hur uttrycker man normalt 'jag har en bok' på ryska?",
+    "options": [
+      "Bok är jag",
+      "Jag äger en bok",
+      "Hos mig finns en bok",
+      "Till mig hör en bok"
+    ],
+    "correctIndex": 2,
+    "explanation": "Ryskan använder konstruktionen у меня́ есть кни́га ('hos mig finns bok') i stället för ett vanligt verb för 'att ha'. Även om verbet име́ть finns används det mest i formella eller abstrakta uttryck."
   }
 ]
